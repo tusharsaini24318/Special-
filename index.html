@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Quest 🍫</title>
+
+<style>
+*{box-sizing:border-box;font-family:Georgia, serif}
+body{
+  margin:0;
+  background:linear-gradient(135deg,#2b0f0f,#5a2a27);
+  color:#fff;
+  overflow:hidden;
+}
+.page{
+  position:absolute;
+  inset:0;
+  padding:20px;
+  text-align:center;
+  opacity:0;
+  transform:scale(1.03);
+  transition:.8s ease;
+  pointer-events:none;
+}
+.page.active{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+button{
+  padding:14px 26px;
+  border:none;
+  border-radius:30px;
+  background:#e85b5b;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+.nextBtn{
+  margin-top:25px;
+}
+.choco{
+  position:absolute;
+  width:70px;
+  cursor:pointer;
+  transition:.3s;
+}
+.choco:hover{transform:scale(1.1)}
+.scroll-box{
+  height:70vh;
+  overflow-y:auto;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(0,0,0,.25);
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="bg.mp3" preload="auto"></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h2>Find the chocolates 🍫</h2>
+<p>Har chocolate ek chhoti si sweetness chhupa ke rakhti hai…</p>
+<p><em>Sab mil jaayengi tab hi aage badh paayenge 👀</em></p>
+<div id="continue1" class="hidden nextBtn">
+<button onclick="showPage('page2')">Continue →</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>Aaj aap kis chocolate jaise feel kar rahe hain? 🍫</h2>
+
+<button onclick="selectMood(1)">🍫 Dark Chocolate</button><br><br>
+<button onclick="selectMood(2)">🍫 Milk Chocolate</button><br><br>
+<button onclick="selectMood(3)">🍫 White Chocolate</button>
+
+<p id="moodMsg" style="margin-top:25px;font-size:17px;"></p>
+
+<div id="continue2" class="hidden nextBtn">
+<button onclick="showPage('page3')">Aage →</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h2>Ek chhota sa chocolate letter 💌</h2>
+
+<div class="scroll-box" id="letter">
+<p>
+Kabhi-kabhi chocolates sirf ek taste nahi hoti, balki ek ehsaas hoti hain.  
+Jaise kuch log zindagi me sirf ek pal ke liye aate hain, par unka asar kaafi gehra hota hai.  
+Aap bhi kuch aise hi ho. Aapki baatein, aapki muskurahat aur aapka hona —  
+ye sab milkar ek aisi warmth create karta hai jo bina kuch kahe bhi mehsoos ho jaati hai.
+</p>
+
+<p>
+Har chocolate ka apna ek andaaz hota hai. Koi thodi strong hoti hai, koi soft aur comforting,  
+aur koi itni rare hoti hai ki use samajhne me waqt lagta hai.  
+Par jo baat common hoti hai, wo ye ki jab wo chocolate mil jaaye,  
+to uske baad kisi aur taste ki zarurat mehsoos nahi hoti.
+</p>
+
+<p>
+Ye chhota sa safar sirf ek idea nahi tha, balki ek tareeka tha aapse ye kehne ka  
+ki aapki presence ki value hai. Respect ke saath, simplicity ke saath,  
+aur bina kisi pressure ke — bas ek honest si sweetness ke saath.
+</p>
+
+<p style="margin-bottom:300px;">
+Agar aap yahan tak pahunch gaye ho,  
+to shayad ye chocolate aap tak pahunch chuki hai 🍫
+</p>
+</div>
+
+<div id="continue3" class="hidden nextBtn">
+<button onclick="unlockEdit()">Unlock Surprise 🎁</button>
+</div>
+</div>
+
+<!-- TRANSITION -->
+<div class="page" id="transition">
+<h2>Ek aakhri cheez…</h2>
+<p>Jo sirf aapke liye hai 💗</p>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="final">
+<video width="100%" controls autoplay>
+<source src="edit.mp4" type="video/mp4">
+</video>
+</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+document.addEventListener("click",()=>{if(music.paused) music.play()},{once:true});
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* CHOCOLATE HUNT */
+let found=0;
+const imgs=[
+"https://images.unsplash.com/photo-1606312619070-d48b4c652a52",
+"https://images.unsplash.com/photo-1589712235274-8d12d71e20b0",
+"https://images.unsplash.com/photo-1590080877777-6d1d6f69c0f1"
+];
+
+imgs.forEach(()=>{
+  const c=document.createElement("img");
+  c.src=imgs[Math.floor(Math.random()*imgs.length)];
+  c.className="choco";
+  c.style.top=Math.random()*70+"%";
+  c.style.left=Math.random()*80+"%";
+  c.onclick=()=>{
+    c.remove();found++;
+    if(found===3)
+      document.getElementById("continue1").classList.remove("hidden");
+  };
+  page1.appendChild(c);
+});
+
+/* MOOD */
+function selectMood(n){
+  const msg=document.getElementById("moodMsg");
+  if(n===1)
+    msg.innerText="Dark chocolate jaise log gehre hote hain — kam bolte hain, par jab bolte hain to unki baat me clarity aur respect hota hai. Aapka ye side strong aur kaafi classy lagta hai.";
+  if(n===2)
+    msg.innerText="Milk chocolate jaise log warmth leke aate hain. Aapke saath cheezein simple aur comfortable lagti hain, jaise sab kuch thoda soft aur thoda apna ho.";
+  if(n===3)
+    msg.innerText="White chocolate rare hoti hai. Aap bhi waise hi ho — alag, subtle aur bina zyada dikhawa ke naturally pyare. Aapka hona hi kaafi hai.";
+
+  document.getElementById("continue2").classList.remove("hidden");
+}
+
+/* LETTER SCROLL */
+letter.addEventListener("scroll",()=>{
+  if(letter.scrollTop+letter.clientHeight>=letter.scrollHeight)
+    document.getElementById("continue3").classList.remove("hidden");
+});
+
+/* FINAL */
+function unlockEdit(){
+  music.pause();
+  showPage("transition");
+  setTimeout(()=>showPage("final"),3000);
+}
+</script>
+
+</body>
+</html>
